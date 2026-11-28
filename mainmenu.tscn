@@ -1,0 +1,86 @@
+[gd_scene format=3 uid="uid://cet0so2166yfh"]
+
+[ext_resource type="Script" uid="uid://bu60jnq6yblln" path="res://levelbutton.gd" id="1_cmhrf"]
+[ext_resource type="Script" uid="uid://cumxsbxj56dmk" path="res://addons/block_code/block_code_node/block_code.gd" id="2_7uvds"]
+[ext_resource type="Script" uid="uid://brx1cabdmgu38" path="res://addons/block_code/serialization/block_serialization_tree.gd" id="3_at6rn"]
+[ext_resource type="Script" uid="uid://u035wsjd5tpj" path="res://addons/block_code/serialization/block_serialization.gd" id="4_dihg0"]
+[ext_resource type="Script" uid="uid://tlsvrkc3fubl" path="res://addons/block_code/serialization/block_script_serialization.gd" id="5_rqglp"]
+[ext_resource type="Script" uid="uid://bwkinr8omutpw" path="res://addons/block_code/code_generation/variable_definition.gd" id="6_0y70q"]
+
+[sub_resource type="Resource" id="Resource_7uvds"]
+script = ExtResource("4_dihg0")
+name = &"await_scene_ready"
+
+[sub_resource type="Resource" id="Resource_at6rn"]
+script = ExtResource("4_dihg0")
+name = &"load_sound"
+arguments = {
+"file_path": "res://85046_newgrounds_parago.mp3",
+"name": "music"
+}
+
+[sub_resource type="Resource" id="Resource_dihg0"]
+script = ExtResource("4_dihg0")
+name = &"play_sound"
+arguments = {
+"db": 0.0,
+"name": "music",
+"pitch": 1.0
+}
+
+[sub_resource type="Resource" id="Resource_rqglp"]
+script = ExtResource("4_dihg0")
+name = &"ready"
+children = Array[ExtResource("4_dihg0")]([SubResource("Resource_7uvds"), SubResource("Resource_at6rn"), SubResource("Resource_dihg0")])
+
+[sub_resource type="Resource" id="Resource_0y70q"]
+script = ExtResource("3_at6rn")
+root = SubResource("Resource_rqglp")
+canvas_position = Vector2(200, 100)
+
+[sub_resource type="Resource" id="Resource_y5i8j"]
+script = ExtResource("5_rqglp")
+script_inherits = "Control"
+block_serialization_trees = Array[ExtResource("3_at6rn")]([SubResource("Resource_0y70q")])
+generated_script = "extends Control
+
+
+func _ready():
+	if not get_tree().root.is_node_ready():
+		await get_tree().root.ready
+	var __sound_1 = AudioStreamPlayer.new()
+	__sound_1.name = 'music'
+	__sound_1.set_stream(load('res://85046_newgrounds_parago.mp3'))
+	add_child(__sound_1)
+
+	var __sound_node_1 = get_node('music')
+	__sound_node_1.volume_db = 0.0
+	__sound_node_1.pitch_scale = 1.0
+	__sound_node_1.play()
+
+
+"
+
+[node name="Control" type="Control" unique_id=267741466]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Button" type="Button" parent="." unique_id=81460992]
+layout_mode = 0
+offset_left = 268.0
+offset_top = 162.99998
+offset_right = 315.0
+offset_bottom = 193.99998
+scale = Vector2(12.878259, 9.75688)
+action_mode = 0
+text = "PLAY"
+script = ExtResource("1_cmhrf")
+
+[node name="BlockCode" type="Node" parent="." unique_id=1136926250]
+script = ExtResource("2_7uvds")
+block_script = SubResource("Resource_y5i8j")
+metadata/_custom_type_script = "uid://cumxsbxj56dmk"

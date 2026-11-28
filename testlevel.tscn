@@ -1,0 +1,589 @@
+[gd_scene format=4 uid="uid://dwb0p0dmegsy8"]
+
+[ext_resource type="Texture2D" uid="uid://cjosus3mfafje" path="res://image/classicblock.png" id="1_jbk63"]
+[ext_resource type="Script" uid="uid://s76kmmptrt1v" path="res://Follow player.gd" id="2_pr5en"]
+[ext_resource type="Texture2D" uid="uid://dyejacjx8inte" path="res://image/the classic.png" id="3_78fwt"]
+[ext_resource type="Script" uid="uid://cumxsbxj56dmk" path="res://addons/block_code/block_code_node/block_code.gd" id="4_anyac"]
+[ext_resource type="Script" uid="uid://brx1cabdmgu38" path="res://addons/block_code/serialization/block_serialization_tree.gd" id="5_esf3g"]
+[ext_resource type="Script" uid="uid://u035wsjd5tpj" path="res://addons/block_code/serialization/block_serialization.gd" id="6_dh6s1"]
+[ext_resource type="Script" uid="uid://duvgxorhfitb7" path="res://addons/block_code/serialization/value_block_serialization.gd" id="7_23q13"]
+[ext_resource type="Script" uid="uid://tlsvrkc3fubl" path="res://addons/block_code/serialization/block_script_serialization.gd" id="8_6hu18"]
+[ext_resource type="Script" uid="uid://bwkinr8omutpw" path="res://addons/block_code/code_generation/variable_definition.gd" id="9_a5omd"]
+[ext_resource type="Texture2D" uid="uid://bbplw162bmung" path="res://image/classicspike.png" id="10_revhw"]
+[ext_resource type="Texture2D" uid="uid://d0yu1lf61yyh1" path="res://image/yellow jumpad.png" id="11_pr5en"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_4d7sh"]
+resource_name = "classicblock"
+texture = ExtResource("1_jbk63")
+margins = Vector2i(8, 6)
+texture_region_size = Vector2i(353, 348)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-184.5, -180.5, 184.5, -180.5, 184.5, 180.5, -184.5, 180.5)
+0:0/0/physics_layer_1/polygon_0/points = PackedVector2Array(-176.5, -174, 176.5, -174, 176.5, 174, -176.5, 174)
+
+[sub_resource type="TileSet" id="TileSet_sermt"]
+tile_size = Vector2i(353, 348)
+physics_layer_0/collision_layer = 1
+physics_layer_1/collision_layer = 2
+physics_layer_1/collision_mask = 2
+sources/0 = SubResource("TileSetAtlasSource_4d7sh")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sermt"]
+size = Vector2(20.360008, 20.399994)
+
+[sub_resource type="Resource" id="Resource_pr5en"]
+script = ExtResource("6_dh6s1")
+name = &"set_var_y"
+arguments = {
+"value": -2500
+}
+
+[sub_resource type="Resource" id="Resource_78fwt"]
+script = ExtResource("7_23q13")
+name = &"get_var_x"
+
+[sub_resource type="Resource" id="Resource_anyac"]
+script = ExtResource("7_23q13")
+name = &"get_var_y"
+
+[sub_resource type="Resource" id="Resource_esf3g"]
+script = ExtResource("7_23q13")
+name = &"vector2"
+arguments = {
+"x": SubResource("Resource_78fwt"),
+"y": SubResource("Resource_anyac")
+}
+
+[sub_resource type="Resource" id="Resource_dh6s1"]
+script = ExtResource("6_dh6s1")
+name = &"CharacterBody2D_set_velocity"
+arguments = {
+"value": SubResource("Resource_esf3g")
+}
+
+[sub_resource type="Resource" id="Resource_23q13"]
+script = ExtResource("6_dh6s1")
+name = &"characterbody2d_move_and_slide"
+
+[sub_resource type="Resource" id="Resource_6hu18"]
+script = ExtResource("6_dh6s1")
+name = &"define_method"
+children = Array[ExtResource("6_dh6s1")]([SubResource("Resource_pr5en"), SubResource("Resource_dh6s1"), SubResource("Resource_23q13")])
+arguments = {
+"method_name": &"yellow_jump_padc"
+}
+
+[sub_resource type="Resource" id="Resource_a5omd"]
+script = ExtResource("5_esf3g")
+root = SubResource("Resource_6hu18")
+canvas_position = Vector2(700, 600)
+
+[sub_resource type="Resource" id="Resource_revhw"]
+script = ExtResource("7_23q13")
+name = &"characterbody2d_is_on_floor"
+
+[sub_resource type="Resource" id="Resource_yllia"]
+script = ExtResource("6_dh6s1")
+name = &"set_var_y"
+arguments = {
+"value": 0
+}
+
+[sub_resource type="Resource" id="Resource_e6l55"]
+script = ExtResource("7_23q13")
+name = &"is_input_actioned"
+arguments = {
+"action": "just_pressed",
+"action_name": &"Jump"
+}
+
+[sub_resource type="Resource" id="Resource_mla0e"]
+script = ExtResource("6_dh6s1")
+name = &"set_var_y"
+arguments = {
+"value": -2100
+}
+
+[sub_resource type="Resource" id="Resource_kb2th"]
+script = ExtResource("6_dh6s1")
+name = &"if"
+children = Array[ExtResource("6_dh6s1")]([SubResource("Resource_mla0e")])
+arguments = {
+"condition": SubResource("Resource_e6l55")
+}
+
+[sub_resource type="Resource" id="Resource_463dr"]
+script = ExtResource("6_dh6s1")
+name = &"if"
+children = Array[ExtResource("6_dh6s1")]([SubResource("Resource_yllia"), SubResource("Resource_kb2th")])
+arguments = {
+"condition": SubResource("Resource_revhw")
+}
+
+[sub_resource type="Resource" id="Resource_a7u8o"]
+script = ExtResource("7_23q13")
+name = &"get_var_y"
+
+[sub_resource type="Resource" id="Resource_oe5ej"]
+script = ExtResource("7_23q13")
+name = &"compare"
+arguments = {
+"float1": SubResource("Resource_a7u8o"),
+"float2": 20000.0,
+"op": "<="
+}
+
+[sub_resource type="Resource" id="Resource_vkh6r"]
+script = ExtResource("7_23q13")
+name = &"get_var_y"
+
+[sub_resource type="Resource" id="Resource_6i88f"]
+script = ExtResource("7_23q13")
+name = &"add"
+arguments = {
+"a": SubResource("Resource_vkh6r"),
+"b": 50.0
+}
+
+[sub_resource type="Resource" id="Resource_2tfwu"]
+script = ExtResource("6_dh6s1")
+name = &"set_var_y"
+arguments = {
+"value": SubResource("Resource_6i88f")
+}
+
+[sub_resource type="Resource" id="Resource_x4tbf"]
+script = ExtResource("6_dh6s1")
+name = &"if"
+children = Array[ExtResource("6_dh6s1")]([SubResource("Resource_2tfwu")])
+arguments = {
+"condition": SubResource("Resource_oe5ej")
+}
+
+[sub_resource type="Resource" id="Resource_qn18n"]
+script = ExtResource("6_dh6s1")
+name = &"else"
+children = Array[ExtResource("6_dh6s1")]([SubResource("Resource_x4tbf")])
+
+[sub_resource type="Resource" id="Resource_17aqy"]
+script = ExtResource("6_dh6s1")
+name = &"set_var_x"
+arguments = {
+"value": 2000
+}
+
+[sub_resource type="Resource" id="Resource_qkgor"]
+script = ExtResource("7_23q13")
+name = &"get_var_x"
+
+[sub_resource type="Resource" id="Resource_ck2yg"]
+script = ExtResource("7_23q13")
+name = &"get_var_y"
+
+[sub_resource type="Resource" id="Resource_mnhj8"]
+script = ExtResource("7_23q13")
+name = &"vector2"
+arguments = {
+"x": SubResource("Resource_qkgor"),
+"y": SubResource("Resource_ck2yg")
+}
+
+[sub_resource type="Resource" id="Resource_q2xko"]
+script = ExtResource("6_dh6s1")
+name = &"CharacterBody2D_set_velocity"
+arguments = {
+"value": SubResource("Resource_mnhj8")
+}
+
+[sub_resource type="Resource" id="Resource_0nc6w"]
+script = ExtResource("6_dh6s1")
+name = &"characterbody2d_move_and_slide"
+
+[sub_resource type="Resource" id="Resource_oo1jy"]
+script = ExtResource("6_dh6s1")
+name = &"physics_process"
+children = Array[ExtResource("6_dh6s1")]([SubResource("Resource_463dr"), SubResource("Resource_qn18n"), SubResource("Resource_17aqy"), SubResource("Resource_q2xko"), SubResource("Resource_0nc6w")])
+
+[sub_resource type="Resource" id="Resource_p7bi7"]
+script = ExtResource("5_esf3g")
+root = SubResource("Resource_oo1jy")
+canvas_position = Vector2(175, 225)
+
+[sub_resource type="Resource" id="Resource_bjha6"]
+script = ExtResource("9_a5omd")
+var_name = "y"
+var_type = 2
+
+[sub_resource type="Resource" id="Resource_24dk6"]
+script = ExtResource("9_a5omd")
+var_name = "x"
+var_type = 2
+
+[sub_resource type="Resource" id="Resource_7vxoj"]
+script = ExtResource("8_6hu18")
+script_inherits = "CharacterBody2D"
+block_serialization_trees = Array[ExtResource("5_esf3g")]([SubResource("Resource_a5omd"), SubResource("Resource_p7bi7")])
+variables = Array[ExtResource("9_a5omd")]([SubResource("Resource_bjha6"), SubResource("Resource_24dk6")])
+generated_script = "extends CharacterBody2D
+
+var y: int
+
+var x: int
+
+
+func yellow_jump_padc():
+	y = -2500
+	velocity = (Vector2((x), (y)))
+	move_and_slide()
+
+func _physics_process(delta):
+	if (is_on_floor()):
+		y = 0
+		if (Input.is_action_just_pressed('Jump')):
+			y = -2100
+	else:
+		if ((y) <= 20000.0):
+			y = ((y) + 50.0)
+	x = 2000
+	velocity = (Vector2((x), (y)))
+	move_and_slide()
+
+"
+
+[sub_resource type="Resource" id="Resource_mxrlx"]
+script = ExtResource("7_23q13")
+name = &"area2d_on_entered:something"
+
+[sub_resource type="Resource" id="Resource_ll8qg"]
+script = ExtResource("7_23q13")
+name = &"is_node_in_group"
+arguments = {
+"group": "spike",
+"node": SubResource("Resource_mxrlx")
+}
+
+[sub_resource type="Resource" id="Resource_5g2q3"]
+script = ExtResource("6_dh6s1")
+name = &"print"
+arguments = {
+"text": "Hello"
+}
+
+[sub_resource type="Resource" id="Resource_byssk"]
+script = ExtResource("6_dh6s1")
+name = &"switch_scene"
+arguments = {
+"file_path": "res://testlevel.tscn"
+}
+
+[sub_resource type="Resource" id="Resource_tq57y"]
+script = ExtResource("6_dh6s1")
+name = &"if"
+children = Array[ExtResource("6_dh6s1")]([SubResource("Resource_5g2q3"), SubResource("Resource_byssk")])
+arguments = {
+"condition": SubResource("Resource_ll8qg")
+}
+
+[sub_resource type="Resource" id="Resource_q3vye"]
+script = ExtResource("7_23q13")
+name = &"area2d_on_entered:something"
+
+[sub_resource type="Resource" id="Resource_qu2gt"]
+script = ExtResource("7_23q13")
+name = &"is_node_in_group"
+arguments = {
+"group": "yellow jumpad",
+"node": SubResource("Resource_q3vye")
+}
+
+[sub_resource type="Resource" id="Resource_te6dc"]
+script = ExtResource("6_dh6s1")
+name = &"print"
+arguments = {
+"text": "Hello"
+}
+
+[sub_resource type="Resource" id="Resource_qou80"]
+script = ExtResource("6_dh6s1")
+name = &"call_method_group"
+arguments = {
+"group": "player",
+"method_name": "yellow_jump_padc"
+}
+
+[sub_resource type="Resource" id="Resource_2f5f8"]
+script = ExtResource("6_dh6s1")
+name = &"else_if"
+children = Array[ExtResource("6_dh6s1")]([SubResource("Resource_te6dc"), SubResource("Resource_qou80")])
+arguments = {
+"condition": SubResource("Resource_qu2gt")
+}
+
+[sub_resource type="Resource" id="Resource_8as7a"]
+script = ExtResource("7_23q13")
+name = &"area2d_on_entered:something"
+
+[sub_resource type="Resource" id="Resource_vj3ry"]
+script = ExtResource("7_23q13")
+name = &"is_node_in_group"
+arguments = {
+"group": "Win",
+"node": SubResource("Resource_8as7a")
+}
+
+[sub_resource type="Resource" id="Resource_dypw7"]
+script = ExtResource("6_dh6s1")
+name = &"print"
+arguments = {
+"text": "Hello"
+}
+
+[sub_resource type="Resource" id="Resource_pt5d8"]
+script = ExtResource("6_dh6s1")
+name = &"switch_scene"
+arguments = {
+"file_path": "res://testlevel.tscn"
+}
+
+[sub_resource type="Resource" id="Resource_eug3w"]
+script = ExtResource("6_dh6s1")
+name = &"else_if"
+children = Array[ExtResource("6_dh6s1")]([SubResource("Resource_dypw7"), SubResource("Resource_pt5d8")])
+arguments = {
+"condition": SubResource("Resource_vj3ry")
+}
+
+[sub_resource type="Resource" id="Resource_c8gct"]
+script = ExtResource("6_dh6s1")
+name = &"area2d_on_entered"
+children = Array[ExtResource("6_dh6s1")]([SubResource("Resource_tq57y"), SubResource("Resource_2f5f8"), SubResource("Resource_eug3w")])
+
+[sub_resource type="Resource" id="Resource_nfgt8"]
+script = ExtResource("5_esf3g")
+root = SubResource("Resource_c8gct")
+canvas_position = Vector2(150, 225)
+
+[sub_resource type="Resource" id="Resource_7mj2a"]
+script = ExtResource("8_6hu18")
+script_inherits = "Area2D"
+block_serialization_trees = Array[ExtResource("5_esf3g")]([SubResource("Resource_nfgt8")])
+generated_script = "extends Area2D
+
+
+func _init():
+	body_entered.connect(_on_body_entered)
+
+func _on_body_entered(something: Node2D):
+	if ((something).is_in_group('spike')):
+		print('Hello')
+		get_tree().change_scene_to_file('res://testlevel.tscn')
+
+	elif ((something).is_in_group('yellow jumpad')):
+		print('Hello')
+		get_tree().call_group('player', 'yellow_jump_padc')
+	elif ((something).is_in_group('Win')):
+		print('Hello')
+		get_tree().change_scene_to_file('res://testlevel.tscn')
+
+
+"
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_hqns4"]
+texture = ExtResource("10_revhw")
+texture_region_size = Vector2i(524, 524)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(3.7661133, -91.64215, 262, 262, -262, 262, -95.47757, 40.416626)
+
+[sub_resource type="TileSet" id="TileSet_yxutf"]
+tile_size = Vector2i(524, 348)
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_hqns4")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_78fwt"]
+texture = ExtResource("11_pr5en")
+texture_region_size = Vector2i(506, 194)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-115.162186, -69.51233, 32.162415, -81.962296, 150.4371, -48.762375, 227.21191, 7.2624817, 198.16199, 88.187256, -216.83691, 94.41223, -239.66187, 5.1874695)
+
+[sub_resource type="TileSet" id="TileSet_ji38e"]
+tile_size = Vector2i(353, 348)
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_78fwt")
+
+[sub_resource type="Resource" id="Resource_40hm2"]
+script = ExtResource("6_dh6s1")
+name = &"load_sound"
+arguments = {
+"file_path": "res://85046_newgrounds_parago.mp3",
+"name": "music"
+}
+
+[sub_resource type="Resource" id="Resource_ia108"]
+script = ExtResource("6_dh6s1")
+name = &"play_sound"
+arguments = {
+"db": 0.0,
+"name": "music",
+"pitch": 1.0
+}
+
+[sub_resource type="Resource" id="Resource_issfm"]
+script = ExtResource("6_dh6s1")
+name = &"ready"
+children = Array[ExtResource("6_dh6s1")]([SubResource("Resource_40hm2"), SubResource("Resource_ia108")])
+
+[sub_resource type="Resource" id="Resource_3qfw7"]
+script = ExtResource("5_esf3g")
+root = SubResource("Resource_issfm")
+canvas_position = Vector2(275, 150)
+
+[sub_resource type="Resource" id="Resource_6uf4g"]
+script = ExtResource("8_6hu18")
+script_inherits = "Node2D"
+block_serialization_trees = Array[ExtResource("5_esf3g")]([SubResource("Resource_3qfw7")])
+generated_script = "extends Node2D
+
+
+func _ready():
+	var __sound_1 = AudioStreamPlayer.new()
+	__sound_1.name = 'music'
+	__sound_1.set_stream(load('res://85046_newgrounds_parago.mp3'))
+	add_child(__sound_1)
+
+	var __sound_node_1 = get_node('music')
+	__sound_node_1.volume_db = 0.0
+	__sound_node_1.pitch_scale = 1.0
+	__sound_node_1.play()
+
+
+"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yxutf"]
+size = Vector2(20, 188.40936)
+
+[sub_resource type="Resource" id="Resource_5sxmp"]
+script = ExtResource("7_23q13")
+name = &"area2d_on_entered:something"
+
+[sub_resource type="Resource" id="Resource_xn78e"]
+script = ExtResource("7_23q13")
+name = &"is_node_in_group"
+arguments = {
+"group": "player",
+"node": SubResource("Resource_5sxmp")
+}
+
+[sub_resource type="Resource" id="Resource_45bpc"]
+script = ExtResource("6_dh6s1")
+name = &"switch_scene"
+arguments = {
+"file_path": "res://mainmenu.tscn"
+}
+
+[sub_resource type="Resource" id="Resource_0adqm"]
+script = ExtResource("6_dh6s1")
+name = &"if"
+children = Array[ExtResource("6_dh6s1")]([SubResource("Resource_45bpc")])
+arguments = {
+"condition": SubResource("Resource_xn78e")
+}
+
+[sub_resource type="Resource" id="Resource_t45by"]
+script = ExtResource("6_dh6s1")
+name = &"area2d_on_entered"
+children = Array[ExtResource("6_dh6s1")]([SubResource("Resource_0adqm")])
+
+[sub_resource type="Resource" id="Resource_1e2be"]
+script = ExtResource("5_esf3g")
+root = SubResource("Resource_t45by")
+canvas_position = Vector2(250, 150)
+
+[sub_resource type="Resource" id="Resource_jwmme"]
+script = ExtResource("8_6hu18")
+script_inherits = "Area2D"
+block_serialization_trees = Array[ExtResource("5_esf3g")]([SubResource("Resource_1e2be")])
+generated_script = "extends Area2D
+
+
+func _init():
+	body_entered.connect(_on_body_entered)
+
+func _on_body_entered(something: Node2D):
+	if ((something).is_in_group('player')):
+		get_tree().change_scene_to_file('res://mainmenu.tscn')
+
+
+"
+
+[node name="Node2D" type="Node2D" unique_id=1708236526]
+
+[node name="ground" type="TileMapLayer" parent="." unique_id=1403712328]
+position = Vector2(-0.00024414063, 6.1035156e-05)
+scale = Vector2(1.0000001, 1.0000001)
+tile_map_data = PackedByteArray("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")
+tile_set = SubResource("TileSet_sermt")
+
+[node name="Player" type="CharacterBody2D" parent="." unique_id=72067408 groups=["player"]]
+position = Vector2(758.99976, 88.00012)
+scale = Vector2(25.000002, 25.000004)
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=1083728113]
+position = Vector2(82.32001, -37.6)
+scale = Vector2(0.16676298, 0.112706296)
+offset = Vector2(300, 0)
+zoom = Vector2(0.205, 0.205)
+drag_vertical_offset = 1.0
+drag_top_margin = 1.0
+drag_bottom_margin = 1.0
+script = ExtResource("2_pr5en")
+player_screen_y = 0.9
+threshold = 500.0
+camera_zoom = Vector2(0.2, 0.2)
+
+[node name="Sprite2D" type="Sprite2D" parent="Player" unique_id=950800066]
+scale = Vector2(0.20924965, 0.21356511)
+texture = ExtResource("3_78fwt")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=1299988233]
+shape = SubResource("RectangleShape2D_sermt")
+
+[node name="Playercode" type="Node" parent="Player" unique_id=1567520990]
+script = ExtResource("4_anyac")
+block_script = SubResource("Resource_7vxoj")
+
+[node name="Area2D" type="Area2D" parent="Player" unique_id=527391304]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player/Area2D" unique_id=1765077919]
+position = Vector2(0.18000603, 0.19999695)
+shape = SubResource("RectangleShape2D_sermt")
+
+[node name="Playercollisionscript" type="Node" parent="Player/Area2D" unique_id=338123189]
+script = ExtResource("4_anyac")
+block_script = SubResource("Resource_7mj2a")
+
+[node name="spike" type="TileMapLayer" parent="." unique_id=2095160603 groups=["spike"]]
+position = Vector2(0, -64)
+tile_map_data = PackedByteArray("AAAHAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAJAAAAAAAAAAAAAAASAAAAAAAAAAAAAAATAAAAAAAAAAAAAAAUAAAAAAAAAAAAAAAVAAAAAAAAAAAAAAAZAAAAAAAAAAAAAAAaAAAAAAAAAAAAAAAbAAAAAAAAAAAAAAAcAAAAAAAAAAAAAAAhAAAAAAAAAAAAAAAiAAAAAAAAAAAAAAAjAAAAAAAAAAAAAAArAAAAAAAAAAAAAAAvAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAAxAAAAAAAAAAAAAAAyAAAAAAAAAAAAAAAzAAAAAAAAAAAAAAAtAAAAAAAAAAAAAAA3AAAAAAAAAAAAAAA4AAAAAAAAAAAAAAA9AAAAAAAAAAAAAABGAAAAAAAAAAAAAABHAAAAAAAAAAAAAABIAAAAAAAAAAAAAABGAPz/AAAAAAAAACBHAPz/AAAAAAAAACBIAPz/AAAAAAAAACA=")
+tile_set = SubResource("TileSet_yxutf")
+
+[node name="yellow jump pad" type="TileMapLayer" parent="." unique_id=220620473 groups=["yellow jumpad"]]
+position = Vector2(0, 90)
+tile_map_data = PackedByteArray("AAAZAAAAAAAAAAAAAAAkAAAAAAAAAAAAAAA=")
+tile_set = SubResource("TileSet_ji38e")
+
+[node name="levelcode" type="Node" parent="." unique_id=1657143332]
+script = ExtResource("4_anyac")
+block_script = SubResource("Resource_6uf4g")
+metadata/_custom_type_script = "uid://cumxsbxj56dmk"
+
+[node name="Area2D" type="Area2D" parent="." unique_id=2092390902]
+position = Vector2(41493, -585)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1367341111]
+position = Vector2(0, -375.50006)
+scale = Vector2(30.756536, 13.921813)
+shape = SubResource("RectangleShape2D_yxutf")
+
+[node name="BlockCode" type="Node" parent="Area2D" unique_id=2142060850]
+script = ExtResource("4_anyac")
+block_script = SubResource("Resource_jwmme")
